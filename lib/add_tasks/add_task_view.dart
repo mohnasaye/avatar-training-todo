@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:todo/add_tasks/add_task_controller.dart';
 import 'package:todo/core/resources/manager_colors.dart';
-import 'package:todo/core/resources/manager_height.dart';
-import 'package:todo/core/resources/manager_icons.dart';
-import 'package:todo/core/resources/manager_strings.dart';
 import 'package:todo/core/widgets/text_field.dart';
 
 class AddTaskView extends StatefulWidget {
@@ -74,50 +71,7 @@ class _AddTaskViewState extends State<AddTaskView> {
                       backgroundColor: ManagerColors.primaryColor,
                     ),
                     onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) {
-                          return Center(
-                            child: SizedBox(
-                              height: ManagerHeight.h300,
-                              child: Dialog(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    SizedBox(height: ManagerHeight.h50),
-
-                                    SizedBox(height: ManagerHeight.h20),
-                                    CircleAvatar(
-                                      backgroundColor:
-                                          ManagerColors.primaryColor,
-                                      child: Icon(ManagerIcons.check, color: ManagerColors.primaryTextColor,),
-                                    ),
-                                    SizedBox(height: ManagerHeight.h20),
-                                    Text(ManagerStrings.thanksAddingTask),
-                                    SizedBox(height: ManagerHeight.h20),
-                                    MaterialButton(
-                                      color: ManagerColors.primaryColor,
-                                      onPressed: () {
-                                        Get.back();
-                                      },
-                                      child: Text(
-                                        ManagerStrings.done,
-                                        style: TextStyle(color: ManagerColors.primaryTextColor),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          );
-                          // return AlertDialog(
-                          //   actions: [
-                          //     Text(ManagerStrings.succesfullyAdded)
-                          //   ],
-                          // );
-                        },
-                      );
-                      // ToDo: Success Dialog, Or Toast , Snack bar
+                      controller.addTask();
                     },
                     child: const Text(
                       "Save",
