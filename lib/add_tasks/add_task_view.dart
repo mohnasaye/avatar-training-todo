@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:todo/add_tasks/add_task_controller.dart';
 import 'package:todo/core/resources/manager_colors.dart';
+import 'package:todo/core/resources/manager_height.dart';
+import 'package:todo/core/resources/manager_icons.dart';
+import 'package:todo/core/resources/manager_strings.dart';
 import 'package:todo/core/widgets/text_field.dart';
 
 class AddTaskView extends StatefulWidget {
@@ -19,7 +22,10 @@ class _AddTaskViewState extends State<AddTaskView> {
       appBar: AppBar(
         backgroundColor: ManagerColors.primaryColor,
         iconTheme: const IconThemeData(color: ManagerColors.primaryTextColor),
-        title: const Text("Add Task", style: TextStyle(color: ManagerColors.primaryTextColor)),
+        title: const Text(
+          "Add Task",
+          style: TextStyle(color: ManagerColors.primaryTextColor),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -47,7 +53,10 @@ class _AddTaskViewState extends State<AddTaskView> {
 
                 OutlinedButton.icon(
                   onPressed: controller.onSelectDateTime,
-                  icon:  Icon(Icons.calendar_month, color: ManagerColors.primaryColor,),
+                  icon: Icon(
+                    Icons.calendar_month,
+                    color: ManagerColors.primaryColor,
+                  ),
                   label: Text(
                     controller.selectedDate == null
                         ? "Pick Date & Time"
@@ -65,7 +74,50 @@ class _AddTaskViewState extends State<AddTaskView> {
                       backgroundColor: ManagerColors.primaryColor,
                     ),
                     onPressed: () {
-                      Get.back();
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return Center(
+                            child: SizedBox(
+                              height: ManagerHeight.h300,
+                              child: Dialog(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    SizedBox(height: ManagerHeight.h50),
+
+                                    SizedBox(height: ManagerHeight.h20),
+                                    CircleAvatar(
+                                      backgroundColor:
+                                          ManagerColors.primaryColor,
+                                      child: Icon(ManagerIcons.check, color: ManagerColors.primaryTextColor,),
+                                    ),
+                                    SizedBox(height: ManagerHeight.h20),
+                                    Text(ManagerStrings.thanksAddingTask),
+                                    SizedBox(height: ManagerHeight.h20),
+                                    MaterialButton(
+                                      color: ManagerColors.primaryColor,
+                                      onPressed: () {
+                                        Get.back();
+                                      },
+                                      child: Text(
+                                        ManagerStrings.done,
+                                        style: TextStyle(color: ManagerColors.primaryTextColor),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                          // return AlertDialog(
+                          //   actions: [
+                          //     Text(ManagerStrings.succesfullyAdded)
+                          //   ],
+                          // );
+                        },
+                      );
+                      // ToDo: Success Dialog, Or Toast , Snack bar
                     },
                     child: const Text(
                       "Save",
