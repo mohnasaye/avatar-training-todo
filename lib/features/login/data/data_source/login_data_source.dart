@@ -1,15 +1,22 @@
 import 'package:dio/dio.dart';
 import 'package:todo/constants/request_constants/request_constants.dart';
 import 'package:todo/constants/request_constants/request_constants_endpoints.dart';
-import 'package:todo/core/network/dio_interceptor.dart';
 import 'package:todo/features/login/data/request/login_request.dart';
 import 'package:todo/features/login/domain/model/login_model.dart';
 
-class LoginDataSource {
-  static Future<LoginModel> loginApi({required LoginRequest request}) async {
-    Dio dio = await DioFactory().getDio();
+abstract class LoginDataSource {
+  Future<LoginModel> login({required LoginRequest request});
+}
 
-    var response = await dio.post(
+class LoginDataSourceImplement implements LoginDataSource {
+  final Dio _dio;
+
+  LoginDataSourceImplement(this._dio);
+
+  @override
+  Future<LoginModel> login({required LoginRequest request}) async {
+
+    var response = await _dio.post(
       RequestConstantsEndpoints.login,
       data: {
         RequestConstants.mobile: request.mobile,

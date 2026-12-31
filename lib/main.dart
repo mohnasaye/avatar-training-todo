@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:todo/core/routes/routes.dart';
-import 'package:todo/features/register/presentation/view/register_view.dart';
+import 'core/di/di.dart';
 
-void main() {
+void main() async {
+  await initModule();
+
   runApp(const MyApp());
 }
 
@@ -15,9 +17,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'ToDo App',
-      home: RegisterView(),
       onGenerateRoute: RouteGenerator.getRoute,
-      initialRoute: Routes.login
+      initialRoute: Routes.login,
     );
   }
 }

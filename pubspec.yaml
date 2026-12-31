@@ -38,6 +38,9 @@ dependencies:
   flutter_datetime_picker_plus: ^2.4.1
   dio: ^5.12.0
   pretty_dio_logger: ^1.4.0
+  dartz: ^0.10.1
+  get_it: ^9.3.0
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
